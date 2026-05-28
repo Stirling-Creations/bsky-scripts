@@ -1,0 +1,26 @@
+[project]
+name = "bsky-scripts"
+version = "0.1.0"
+description = "Bluesky client scripts with secure credential storage"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "atproto>=0.0.65",
+    "keyring>=25.0",
+]
+
+[project.scripts]
+bsky-credentials = "bsky_scripts.credentials_cli:main"
+bsky-test-credentials = "bsky_scripts.test_credentials:main"
+bsky-resolve-id = "bsky_scripts.resolve_id:main"
+bsky-list-blocks = "bsky_scripts.list_blocks:main"
+bsky-list-mutes = "bsky_scripts.list_mutes:main"
+bsky-block = "bsky_scripts.block_user:main"
+bsky-mute = "bsky_scripts.mute_user:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bsky_scripts"]
